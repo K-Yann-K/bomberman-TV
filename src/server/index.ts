@@ -1,10 +1,8 @@
-import { createServer } from "node:http";
+import { createHttpServer } from "./http";
 
-const server = createServer((req, res) => {
-  res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
-  res.end("test");
-});
+const PORT = Number(process.env.PORT ?? 3000);
+const server = createHttpServer();
 
-server.listen(3000, "0.0.0.0", () => {
-  console.log("Serveur prêt : http://localhost:3000");
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`Serveur prêt : http://localhost:${PORT}`);
 });
