@@ -7,5 +7,6 @@ socket.addEventListener("open", () => socket.send(encode({ t: "ping", at: Date.n
 
 socket.addEventListener("message", (event) => {
   const msg = decodeServer(String(event.data));
+
   if (msg?.t === "pong") console.log(`Manette : aller-retour ${Date.now() - msg.at} ms`);
 });
